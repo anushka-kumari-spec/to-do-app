@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A complete to-do app built with HTML, CSS, and JavaScript."
+    />
+    <title>Daily Focus | To-Do App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="title-block">
+          <p class="eyebrow">Daily Focus</p>
+          <h1>To-Do App</h1>
+          <p class="today-label" id="todayLabel"></p>
+        </div>
+
+        <div class="header-actions">
+          <button class="secondary-button" id="themeToggle" type="button">
+            Dark
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="summary-panel" aria-label="Task summary">
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span id="totalTasks">0</span>
+              <small>Total</small>
+            </div>
+            <div class="summary-item">
+              <span id="activeTasks">0</span>
+              <small>Active</small>
+            </div>
+            <div class="summary-item">
+              <span id="doneTasks">0</span>
+              <small>Done</small>
+            </div>
+            <div class="summary-item">
+              <span id="overdueTasks">0</span>
+              <small>Overdue</small>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progress</span>
+              <strong id="progressText">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+        </section>
+
+        <form class="task-form" id="taskForm">
+          <label class="field wide-field">
+            <span>Task</span>
+            <input
+              id="taskInput"
+              name="task"
+              type="text"
+              autocomplete="off"
+              placeholder="What needs to be done?"
+              maxlength="120"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Due date</span>
+            <input id="dueDate" name="dueDate" type="date" />
+          </label>
+
+          <label class="field">
+            <span>Priority</span>
+            <select id="priority" name="priority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Category</span>
+            <select id="category" name="category">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+              <option value="health">Health</option>
+              <option value="errand">Errand</option>
+            </select>
+          </label>
+
+          <button class="primary-button" type="submit">Add Task</button>
+        </form>
+
+        <section class="toolbar" aria-label="Task controls">
+          <label class="search-field">
+            <span class="visually-hidden">Search tasks</span>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              placeholder="Search tasks"
+            />
+          </label>
+
+          <div class="segmented-control" role="group" aria-label="Filter tasks">
+            <button class="filter-button active" type="button" data-filter="all">
+              All
+            </button>
+            <button class="filter-button" type="button" data-filter="active">
+              Active
+            </button>
+            <button class="filter-button" type="button" data-filter="completed">
+              Done
+            </button>
+            <button class="filter-button" type="button" data-filter="today">
+              Today
+            </button>
+            <button class="filter-button" type="button" data-filter="overdue">
+              Overdue
+            </button>
+          </div>
+
+          <label class="sort-field">
+            <span class="visually-hidden">Sort tasks</span>
+            <select id="sortSelect">
+              <option value="smart">Smart Sort</option>
+              <option value="due">Due Date</option>
+              <option value="priority">Priority</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="az">A to Z</option>
+            </select>
+          </label>
+
+          <div class="bulk-actions">
+            <button class="secondary-button" id="completeAll" type="button">
+              Complete All
+            </button>
+            <button class="secondary-button" id="clearCompleted" type="button">
+              Clear Done
+            </button>
+          </div>
+        </section>
+
+        <section class="task-list-panel" aria-live="polite">
+          <ul class="task-list" id="taskList"></ul>
+
+          <div class="empty-state" id="emptyState">
+            <strong>No tasks found</strong>
+            <span>Add a new task or change your filter.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="edit-dialog" id="editDialog">
+      <form class="edit-card" id="editForm" method="dialog">
+        <div class="dialog-header">
+          <h2>Edit Task</h2>
+          <button
+            class="icon-text-button"
+            id="closeDialog"
+            type="button"
+            aria-label="Close edit dialog"
+          >
+            Close
+          </button>
+        </div>
+
+        <label class="field">
+          <span>Task</span>
+          <input id="editTitle" type="text" maxlength="120" required />
+        </label>
+
+        <label class="field">
+          <span>Due date</span>
+          <input id="editDueDate" type="date" />
+        </label>
+
+        <label class="field">
+          <span>Priority</span>
+          <select id="editPriority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Category</span>
+          <select id="editCategory">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="study">Study</option>
+            <option value="health">Health</option>
+            <option value="errand">Errand</option>
+          </select>
+        </label>
+
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancelEdit" type="button">
+            Cancel
+          </button>
+          <button class="primary-button" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </body>
+</html>
